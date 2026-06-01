@@ -1,28 +1,12 @@
 from database.db import init_db
-from services.import_empleados import importar_empleados
-from services.import_horarios import importar_horarios
-from core.parser import leer_archivo_marcaciones
-
+from ui.main_window import MainWindow
 
 def main():
-    print("Inicializando sistema...")
+
     init_db()
 
-    print("Cargando empleados...")
-    importar_empleados("data/empleados.csv")
-
-    print("Cargando horarios...")
-    importar_horarios("data/horarios.csv")
-
-    print("Cargando marcaciones...")
-    data = leer_archivo_marcaciones("data/marcaciones.txt")
-
-    print("=== PREVIEW MARCACIONES ===")
-    for i, row in enumerate(data[:10]):
-        print(i, row)
-
-    print("Sistema listo.")
-
+    app = MainWindow()
+    app.run()
 
 if __name__ == "__main__":
     main()

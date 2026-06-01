@@ -2,9 +2,11 @@ CREATE TABLE IF NOT EXISTS empleados (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     codigo TEXT UNIQUE,
     nombre TEXT,
-    id_huella_1 TEXT unique,
-    id_huella_2 TEXT unique,
-    estado TEXT
+    id_huella_1 TEXT,
+    id_huella_2 TEXT,
+    estado TEXT,
+    horario_id INTEGER,
+    FOREIGN KEY (horario_id) REFERENCES horarios(id)
 );
 
 CREATE TABLE IF NOT EXISTS horarios (
