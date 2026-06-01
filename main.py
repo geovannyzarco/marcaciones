@@ -16,3 +16,16 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+from core.parser import leer_archivo_marcaciones
+
+def main():
+    data = leer_archivo_marcaciones("data/marcaciones.txt")
+
+    print("=== PREVIEW MARCACIONES ===")
+
+    for i, row in enumerate(data[:10]):
+        print(i, row)
+
+if __name__ == "__main__":
+    main()
