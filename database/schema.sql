@@ -19,9 +19,11 @@ CREATE TABLE IF NOT EXISTS horarios (
 CREATE TABLE IF NOT EXISTS marcaciones (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     codigo_empleado TEXT,
+    fecha TEXT,
+    hora TEXT,
     fecha_hora TEXT,
     fuente TEXT
 );
 
-CREATE INDEX IF NOT EXISTS idx_empleados_codigo ON empleados(codigo);
+CREATE UNIQUE INDEX IF NOT EXISTS idx_marcaciones_unico ON marcaciones(codigo_empleado, fecha_hora, fuente);
 CREATE INDEX IF NOT EXISTS idx_marcaciones_codigo ON marcaciones(codigo_empleado);
