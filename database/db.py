@@ -6,6 +6,9 @@ def get_db_connection():
     conn = sqlite3.connect(DB_PATH)
     return conn
 
+# Alias compatible con los servicios existentes
+get_connection = get_db_connection
+
 def init_db():
     conn = get_connection()
     cursor = conn.cursor()
